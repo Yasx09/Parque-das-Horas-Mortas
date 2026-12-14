@@ -1,0 +1,327 @@
+:root {
+    color-scheme: dark;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #090910;
+    color: #e9e5ed;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(52, 29, 66, 0.22), transparent 58%),
+        #090910;
+}
+
+button,
+kbd {
+    font: inherit;
+}
+
+.game-shell {
+    width: min(100% - 32px, 1040px);
+    margin: 0 auto;
+    padding: 34px 0 22px;
+}
+
+.site-header {
+    margin-bottom: 18px;
+}
+
+.eyebrow,
+.game-footer {
+    color: #91899d;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+}
+
+h1 span {
+    color: #c59bdd;
+}
+
+.game-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #393043;
+    background: #101018;
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.48), 0 0 40px rgba(119, 62, 148, 0.08);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    outline: none;
+}
+
+.hud {
+    position: absolute;
+    z-index: 1;
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 10px 12px;
+    border: 1px solid rgba(173, 132, 195, 0.4);
+    background: rgba(9, 8, 15, 0.84);
+    color: #e9d8f1;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.hud[hidden] {
+    display: none;
+}
+
+#objective-text {
+    color: #c7b1d0;
+}
+
+.jumpscare-screen {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    overflow: hidden;
+    background: #080000;
+}
+
+.jumpscare-screen[hidden] {
+    display: none;
+}
+
+.jumpscare-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    image-rendering: pixelated;
+    filter: brightness(0.82) contrast(1.28) saturate(1.15);
+    transform: scale(1.04);
+}
+
+.jumpscare-screen.jumpscare-active img {
+    animation: bear-jumpscare-shake 0.22s steps(2, end) infinite;
+}
+
+.jumpscare-screen::before,
+.jumpscare-screen::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+}
+
+.jumpscare-screen.jumpscare-active::before {
+    background:
+        radial-gradient(ellipse at center 45%, transparent 22%, rgba(255, 0, 0, 0.3) 100%),
+        rgba(150, 0, 0, 0.16);
+    mix-blend-mode: screen;
+    animation: bear-jumpscare-red 0.34s steps(2, end) infinite;
+}
+
+.jumpscare-screen.jumpscare-active::after {
+    background:
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 25, 25, 0.2) 3px 4px),
+        repeating-linear-gradient(90deg, transparent 0 17px, rgba(255, 0, 0, 0.1) 17px 19px);
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    animation: bear-jumpscare-static 0.28s steps(2, end) infinite;
+}
+
+@keyframes bear-jumpscare-shake {
+    0%, 100% { transform: translate(0, 0) scale(1.04); }
+    25% { transform: translate(-5px, 2px) scale(1.07) skewX(-0.5deg); }
+    50% { transform: translate(4px, -2px) scale(1.05); }
+    75% { transform: translate(-2px, -1px) scale(1.08) skewX(0.5deg); }
+}
+
+@keyframes bear-jumpscare-red {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.9; }
+}
+
+@keyframes bear-jumpscare-static {
+    0% { transform: translateY(-3px); opacity: 0.35; }
+    50% { transform: translateY(3px); opacity: 0.7; }
+    100% { transform: translateY(-1px); opacity: 0.45; }
+}
+
+.intro-screen {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(5, 5, 11, 0.74);
+    backdrop-filter: blur(2px);
+}
+
+.intro-screen[hidden] {
+    display: none;
+}
+
+.intro-card {
+    width: min(100%, 450px);
+    padding: clamp(24px, 5vw, 42px);
+    border: 1px solid rgba(173, 132, 195, 0.34);
+    background: rgba(13, 12, 21, 0.96);
+    box-shadow: 0 16px 70px rgba(0, 0, 0, 0.52);
+}
+
+.intro-card h2 {
+    margin: 0 0 12px;
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+
+.intro-card > p:not(.eyebrow) {
+    margin: 0;
+    color: #aaa3b2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.controls-hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 0;
+    color: #aaa3b2;
+    font-size: 12px;
+}
+
+.key-group {
+    display: inline-flex;
+    gap: 3px;
+}
+
+kbd {
+    display: grid;
+    min-width: 24px;
+    height: 24px;
+    place-items: center;
+    border: 1px solid #494052;
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    background: #1b1822;
+    color: #e8dff0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11px;
+}
+
+#start-button,
+#menu-button {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid #a87dc0;
+    border-radius: 2px;
+    background: #704786;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 140ms ease, transform 140ms ease;
+}
+
+#menu-button {
+    margin-top: 10px;
+}
+
+#menu-button[hidden] {
+    display: none;
+}
+
+#start-button:hover,
+#menu-button:hover {
+    transform: translateY(-1px);
+    background: #805399;
+}
+
+#menu-button.button-secondary {
+    border-color: #62546f;
+    background: #211d28;
+}
+
+#menu-button.button-secondary:hover {
+    background: #302638;
+}
+
+#start-button:focus-visible,
+#menu-button:focus-visible {
+    outline: 2px solid #dfb4fa;
+    outline-offset: 3px;
+}
+
+#start-button:disabled {
+    border-color: #494052;
+    background: #302a36;
+    color: #9c93a2;
+    cursor: wait;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 13px;
+    font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jumpscare-screen.jumpscare-active img,
+    .jumpscare-screen.jumpscare-active::before,
+    .jumpscare-screen.jumpscare-active::after {
+        animation: none;
+    }
+}
+
+@media (max-width: 540px) {
+    .game-shell {
+        width: min(100% - 20px, 1040px);
+        padding-top: 22px;
+    }
+
+    .intro-screen {
+        padding: 12px;
+    }
+
+    .game-footer {
+        font-size: 9px;
+    }
+
+    .hud {
+        bottom: 6px;
+        right: 6px;
+        left: 6px;
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+}

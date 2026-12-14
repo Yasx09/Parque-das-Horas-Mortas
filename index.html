@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090910">
+    <title>Parque das Horas Mortas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="site-header">
+            <p class="eyebrow">Uma experiência original de terror em pixel art</p>
+            <h1>Parque das <span>Horas Mortas</span></h1>
+        </header>
+
+        <section class="game-frame" aria-label="Jogo">
+            <canvas id="game-canvas" width="960" height="640" tabindex="0"
+                aria-label="Mapa do parque abandonado. Use WASD ou as setas para se movimentar."></canvas>
+
+            <div class="jumpscare-screen" id="jumpscare-screen" hidden aria-hidden="true">
+                <img src="assets/jumpscare_urso.png" alt="Urso animatrônico com olhos vermelhos" draggable="false">
+            </div>
+
+            <div class="hud" id="hud" hidden aria-live="polite">
+                <span id="crystal-counter">Joias: 0/100</span>
+                <span id="enemy-counter">Criaturas: 0</span>
+                <span id="objective-text">Encontre 100 joias.</span>
+            </div>
+
+            <div class="intro-screen" id="intro-screen">
+                <div class="intro-card">
+                    <p class="eyebrow" id="screen-eyebrow">02:47 — a última volta</p>
+                    <h2 id="screen-title">O parque ainda está acordado.</h2>
+                    <p id="screen-description">
+                        Colete 100 joias para revelar a chave. Pegue-a e alcance o portão
+                        no topo antes que as criaturas encontrem você.
+                    </p>
+                    <div class="controls-hint">
+                        <span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+                        <span>ou</span>
+                        <span class="key-group"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+                        <span>para andar</span>
+                    </div>
+                    <button id="start-button" type="button" disabled>Entrar no parque</button>
+                    <button id="menu-button" class="button-secondary" type="button" hidden>Voltar ao menu</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="game-footer">
+            <span>PROTÓTIPO · FASE 2</span>
+            <span>A cada 10 joias, uma nova criatura desperta.</span>
+        </footer>
+    </main>
+
+    <script src="sprites.js"></script>
+    <script src="world.js"></script>
+    <script src="player.js"></script>
+    <script src="items.js"></script>
+    <script src="enemy.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
